@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Brian Okafor — Messy CV Demo</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #d8d8d8; color: #17252d; }
+    body { font-family: Arial, Helvetica, sans-serif; }
+    .page { position: relative; width: 210mm; min-height: 297mm; margin: 0 auto; overflow: hidden; background: #fff; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    .noise { position: absolute; inset: 0; opacity: .18; background-image: radial-gradient(#526069 .45px, transparent .45px); background-size: 5px 5px; pointer-events: none; }
+    .topbar { position: absolute; top: 0; left: 0; width: 100%; height: 15mm; background: #193e4d; }
+    .acid { position: absolute; top: 0; right: 18mm; width: 46mm; height: 22mm; background: #c9f357; transform: skew(-17deg); }
+    .name { position: absolute; left: 15mm; top: 22mm; width: 120mm; font-family: Georgia, serif; font-size: 34pt; line-height: .86; letter-spacing: -2px; text-transform: uppercase; }
+    .name span { display: block; margin-left: 18mm; color: #1e5d73; }
+    .role { position: absolute; left: 108mm; top: 45mm; padding: 3mm 5mm; background: #193e4d; color: white; font-size: 8pt; font-weight: bold; letter-spacing: 2px; transform: rotate(-2deg); }
+    .contact { position: absolute; right: 13mm; top: 18mm; width: 54mm; font-size: 7.5pt; line-height: 1.65; text-align: right; color: #40525c; }
+    .contact b { color: #17252d; }
+    .side { position: absolute; left: 0; top: 68mm; width: 63mm; min-height: 229mm; padding: 11mm 9mm 10mm 13mm; background: #edf0eb; }
+    .main { position: absolute; left: 70mm; top: 75mm; width: 125mm; }
+    .kicker { margin: 0 0 3mm; font-size: 7pt; font-weight: bold; letter-spacing: 2.2px; color: #2a6b80; text-transform: uppercase; }
+    .weird-title { margin: 0; font-family: 'Courier New', monospace; font-size: 15pt; letter-spacing: -1px; }
+    .summary { margin: 4mm 0 9mm; font-family: Georgia, serif; font-size: 9.5pt; line-height: 1.55; color: #344750; }
+    .tiny-label { margin: 8mm 0 3mm; padding-bottom: 2mm; border-bottom: 2px solid #193e4d; font-size: 7pt; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
+    .skill-cloud { position: relative; height: 77mm; }
+    .skill { position: absolute; display: inline-block; padding: 2mm 3mm; border: 1px solid #8a9a9f; background: white; font-size: 8pt; font-weight: bold; }
+    .s1 { left: 0; top: 2mm; transform: rotate(-3deg); }
+    .s2 { right: 0; top: 12mm; background: #c9f357; transform: rotate(4deg); }
+    .s3 { left: 7mm; top: 25mm; font-family: 'Courier New', monospace; }
+    .s4 { right: 3mm; top: 38mm; transform: rotate(-5deg); }
+    .s5 { left: 0; top: 51mm; background: #193e4d; color: white; }
+    .s6 { right: 0; top: 62mm; }
+    .quick { margin: 2mm 0 0; padding: 0; list-style: none; font-size: 8pt; line-height: 1.8; }
+    .quick li::before { content: '↳'; margin-right: 2mm; color: #2a6b80; }
+    .job { position: relative; margin: 0 0 10mm; padding: 5mm 4mm 5mm 6mm; border-left: 3px solid #c9f357; background: #f7f8f5; }
+    .job h3 { margin: 0; font-family: Georgia, serif; font-size: 13pt; }
+    .job .company { margin-top: 1.5mm; font-size: 8pt; font-weight: bold; letter-spacing: 1px; color: #2a6b80; text-transform: uppercase; }
+    .job .date { position: absolute; right: -3mm; top: -4mm; padding: 2mm 3mm; border: 1px solid #193e4d; background: white; font-family: 'Courier New', monospace; font-size: 7pt; transform: rotate(2deg); }
+    .job ul { margin: 4mm 0 0 4mm; padding-left: 3mm; font-family: Georgia, serif; font-size: 8.5pt; line-height: 1.5; }
+    .job li { margin-bottom: 2mm; }
+    .margin-note { position: absolute; right: -22mm; top: 165mm; font-size: 34pt; font-weight: bold; letter-spacing: 8px; color: rgba(30, 93, 115, .08); transform: rotate(90deg); }
+    .footer { position: absolute; bottom: 5mm; left: 13mm; right: 13mm; display: flex; justify-content: space-between; font-size: 6pt; letter-spacing: 1px; color: #7a858a; }
+    .page-two .topbar { height: 10mm; background: #c9f357; }
+    .page-two .side { top: 10mm; width: 73mm; min-height: 287mm; background: #193e4d; color: white; }
+    .page-two .main { left: 82mm; top: 22mm; width: 112mm; }
+    .page-two .tiny-label { border-color: #c9f357; }
+    .page-two .side .tiny-label { border-color: rgba(255,255,255,.3); }
+    .edu-card { margin: 0 0 8mm; padding: 5mm; border: 1px dashed #7c8b91; }
+    .edu-card h3 { margin: 0; font-size: 11pt; }
+    .edu-card p { margin: 2mm 0 0; font-family: Georgia, serif; font-size: 8pt; line-height: 1.5; color: #53636b; }
+    .quote { margin: 10mm 0 0; padding: 7mm 3mm 5mm 9mm; border-top: 6px solid #c9f357; font-family: Georgia, serif; font-size: 13pt; font-style: italic; line-height: 1.45; }
+    .side-copy { font-family: Georgia, serif; font-size: 8pt; line-height: 1.6; color: rgba(255,255,255,.74); }
+    .odd-list { margin: 5mm 0 0; padding: 0; list-style: none; }
+    .odd-list li { margin: 0 0 5mm; padding: 0 0 4mm; border-bottom: 1px solid rgba(255,255,255,.14); font-size: 8pt; line-height: 1.4; }
+    .odd-list b { display: block; margin-bottom: 1mm; color: #c9f357; font-family: 'Courier New', monospace; font-size: 7pt; text-transform: uppercase; }
+    .continued { position: absolute; right: 12mm; top: 13mm; font-family: 'Courier New', monospace; font-size: 7pt; letter-spacing: 2px; color: #53636b; }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="noise"></div>
+    <div class="topbar"></div><div class="acid"></div>
+    <div class="name">Brian <span>Okafor</span></div>
+    <div class="role">SOFTWARE ENGINEER / WEB + CLOUD</div>
+    <div class="contact"><b>Lagos, Nigeria</b><br />brian.okafor.dev@example.com<br />+234 800 000 0147<br />linkedin.com/in/brian-okafor-demo</div>
+
+    <aside class="side">
+      <p class="kicker">Skills? tools? stack?</p>
+      <h2 class="weird-title">WHAT I USE—</h2>
+      <div class="skill-cloud">
+        <span class="skill s1">React.js</span><span class="skill s2">NODEJS</span>
+        <span class="skill s3">typeScript</span><span class="skill s4">AWS / cloud</span>
+        <span class="skill s5">Next js</span><span class="skill s6">postgres</span>
+      </div>
+      <p class="tiny-label">Also worked with</p>
+      <ul class="quick"><li>REST APIs + GraphQL</li><li>Docker, CI/CD</li><li>Design systems</li><li>Agile delivery</li><li>Performance tuning</li></ul>
+      <p class="tiny-label">Languages</p>
+      <p style="font: 8pt/1.7 Georgia,serif;">English — fluent<br />Igbo — native</p>
+    </aside>
+
+    <main class="main">
+      <p class="kicker">About // profile // summary</p>
+      <h2 class="weird-title">7+ YEARS MAKING WEB PRODUCTS WORK.</h2>
+      <p class="summary">Software engineer experienced in building reliable web products and cloud-based services. I lead frontend delivery, work closely with product teams, and care about making slow or complicated applications easier to use.</p>
+
+      <p class="kicker">Employment history (most recent-ish)</p>
+      <article class="job">
+        <span class="date">JAN 2022 → NOW</span>
+        <h3>Senior Software Engineer</h3>
+        <div class="company">Microsoft · Product Engineering</div>
+        <ul><li>Led frontend delivery for cloud products used by distributed enterprise teams.</li><li>Built reusable React and TypeScript components across three product areas.</li><li>Worked with Node.js services and AWS infrastructure to improve reliability.</li><li>Cut key page load times by approximately 35% through performance work.</li></ul>
+      </article>
+
+      <div style="margin: -3mm 0 7mm 11mm; font: bold 7pt 'Courier New',monospace; color:#718087; transform:rotate(-1deg);">older roles continue somewhere on page 02 →</div>
+      <p class="kicker">A few things I’m proud of</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm;font:8pt/1.45 Georgia,serif;">
+        <div style="padding:4mm;border:1px solid #bbc3c4;">Mentored <b>4 engineers</b> and introduced a practical frontend review checklist.</div>
+        <div style="padding:4mm;background:#c9f357;">Shipped an internal workflow used across <b>6 regional teams</b>.</div>
+      </div>
+    </main>
+    <div class="margin-note">EXPERIENCE</div>
+    <div class="footer"><span>BRIAN OKAFOR / CV 2026</span><span>01 — deliberately inconsistent demo resume</span></div>
+  </section>
+
+  <section class="page page-two">
+    <div class="noise"></div><div class="topbar"></div>
+    <span class="continued">BRIAN OKAFOR / CONTINUED...</span>
+    <aside class="side">
+      <p class="kicker" style="color:#c9f357;">Education came first</p>
+      <h2 class="weird-title" style="color:white;font-size:18pt;">BSc.<br />COMPUTER<br />SCIENCE</h2>
+      <p class="side-copy">University of Lagos<br />Graduated: 2019</p>
+
+      <p class="tiny-label">Certificates / certs</p>
+      <ul class="odd-list"><li><b>AWS</b>AWS Certified Developer — Associate</li><li><b>Course</b>Advanced TypeScript Patterns, 2023</li></ul>
+
+      <p class="tiny-label">Contact, repeated</p>
+      <p class="side-copy">brian.okafor.dev<br />@example.com<br /><br />Lagos NG<br />Open to hybrid</p>
+
+      <p style="position:absolute;bottom:16mm;left:13mm;right:8mm;font:6.5pt/1.5 'Courier New',monospace;color:rgba(255,255,255,.38);">NOTE: formatting changed between pages because this is a fictional resume created to demonstrate document extraction from inconsistent layouts.</p>
+    </aside>
+
+    <main class="main">
+      <p class="kicker">Experience, continued from page one</p>
+      <article class="job" style="border-left-color:#2a6b80; margin-top:7mm;">
+        <span class="date">06/2019 — Dec '21</span>
+        <h3>Software Engineer</h3>
+        <div class="company">TechFlow</div>
+        <ul><li>Built customer-facing web applications and shared UI components.</li><li>Connected React interfaces to Node services and PostgreSQL data.</li><li>Partnered with design and product colleagues to release features every two weeks.</li></ul>
+      </article>
+
+      <article class="job" style="margin-left:8mm;border-left:0;border-top:3px solid #c9f357;background:white;box-shadow:0 3px 0 #e5e8e5;">
+        <span class="date" style="right:auto;left:-7mm;top:auto;bottom:-5mm;">2017–19 (part time)</span>
+        <h3>Junior Web Developer</h3>
+        <div class="company">Independent projects · Lagos</div>
+        <ul><li>Created responsive websites for small service businesses while completing university.</li></ul>
+      </article>
+
+      <p class="kicker" style="margin-top:14mm;">Study & proof of learning</p>
+      <div class="edu-card"><h3>Bachelor of Science — Computer Science</h3><p>University of Lagos. Completed 2019.<br />Coursework included software engineering, data structures, databases, and distributed systems.</p></div>
+      <div class="edu-card" style="margin-left:13mm;border-style:solid;background:#f7f8f5;"><h3>AWS Certified Developer — Associate</h3><p>Cloud application development credential. Listed as active on original resume.</p></div>
+
+      <div class="quote">“I like turning complicated product problems into software that feels straightforward.”</div>
+    </main>
+    <div class="footer" style="left:82mm;"><span>REFERENCES AVAILABLE ON REQUEST</span><span>02 / 02</span></div>
+  </section>
+</body>
+</html>
