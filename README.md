@@ -2,4 +2,4 @@ Run:
 npm install
 npm run dev
 
-This is a frontend demo prototype for Resume Document Intelligence.
+This is a frontend prototype for Resume Document Intelligence.
